@@ -2,166 +2,789 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JobPilot AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobPilot AI Pro</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#0b1120;color:#e5e7eb}
-header{padding:22px;background:#111c33;border-bottom:1px solid #334155}
-h1{margin:0;color:#60a5fa;font-size:25px}
-header p{color:#94a3b8;margin-bottom:0}
-main{max-width:1150px;margin:auto;padding:22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
-.card,.panel{background:#17243b;border:1px solid #334155;border-radius:15px;padding:20px}
-.card span{color:#a5b4fc;font-size:13px}
-.card strong{display:block;font-size:30px;margin-top:10px}
-section{margin-top:24px}
-h2{font-size:19px}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;background:#0b1427;color:white;border:1px solid #475569;border-radius:8px;font:inherit}
-textarea{min-height:110px}
-button,.btn{background:#2563eb;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
-button:hover{background:#1d4ed8}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #93c5fd}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.bar{background:#334155;border-radius:8px;overflow:hidden;height:16px;margin:8px 0 16px}
-.fill{height:100%;background:#38bdf8}
-.job{padding:15px;border-bottom:1px solid #334155}
-.job:last-child{border-bottom:0}
-.job h3{margin:0 0 8px}
-.muted{color:#94a3b8;font-size:13px}
-.tag{display:inline-block;background:#1e3a5f;padding:5px 9px;border-radius:6px;margin:5px 5px 5px 0;font-size:12px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.actions button{font-size:12px}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b1220;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #14213b;
+  padding: 25px;
+  border-bottom: 1px solid #334155;
+}
+
+header h1 {
+  color: #60a5fa;
+  margin: 0;
+}
+
+header p {
+  color: #b6c5df;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.box, .stat {
+  background: #172640;
+  border: 1px solid #344765;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+
+.stat b {
+  display: block;
+  font-size: 30px;
+  color: #60a5fa;
+  margin-top: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  color: #cbd5e1;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 7px;
+  background: #0b1529;
+  border: 1px solid #52627c;
+  color: white;
+  border-radius: 8px;
+  font: inherit;
+}
+
+textarea {
+  height: 160px;
+  resize: vertical;
+}
+
+button, .link {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 8px;
+  margin: 8px 5px 4px 0;
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+button:hover, .link:hover {
+  background: #1d4ed8;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #93c5fd;
+}
+
+.secondary {
+  background: #475569;
+}
+
+.note {
+  font-size: 13px;
+  color: #aebdd4;
+  line-height: 1.6;
+}
+
+.job {
+  border-top: 1px solid #43536d;
+  padding: 15px 0;
+}
+
+.job h3 {
+  margin: 5px 0;
+}
+
+.badge {
+  background: #294569;
+  color: #bfdbfe;
+  padding: 5px 9px;
+  border-radius: 7px;
+  display: inline-block;
+  font-size: 12px;
+}
+
+.track {
+  background: #334155;
+  height: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 8px 0 15px;
+}
+
+.fill {
+  height: 100%;
+  background: #38bdf8;
+}
+
+#notice, #pdfStatus {
+  color: #93c5fd;
+}
+
+@media(max-width:720px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>✦ JobPilot AI</h1>
-<p>Your personal job application command center</p>
+  <h1>✦ JobPilot AI Pro</h1>
+  <p>Upload Resume • Search Jobs • Match JD • Track Applications</p>
 </header>
+
 <main>
-<div class="cards" id="stats"></div>
-<section class="grid">
-<div class="panel">
-<h2>📊 Application Dashboard</h2>
-<div id="chart"></div>
-</div>
-<div class="panel">
-<h2>📄 Resume Profile</h2>
-<label for="resume">Paste your truthful master resume</label>
-<textarea id="resume" placeholder="Your experience, skills, education and achievements"></textarea>
-<button type="button" id="saveResume">Save Resume Locally</button>
-<p class="muted">Saved in this browser only. Do not use a shared device for sensitive information.</p>
-</div>
+
+<section class="stats" id="stats"></section>
+
+<div class="grid">
+
+<section class="box">
+  <h2>🔍 Search Live Jobs</h2>
+
+  <label for="keyword">Job title or skills</label>
+  <input id="keyword" value="Data Analyst">
+
+  <label for="location">Location</label>
+  <input id="location" value="Bengaluru">
+
+  <button type="button" id="linkedin">Search LinkedIn</button>
+  <button type="button" id="indeed">Search Indeed</button>
+  <button type="button" id="google">Search Google Jobs</button>
+
+  <p class="note">
+    Search results open on the selected job website.
+    Applications are not submitted automatically.
+  </p>
 </section>
-<section class="grid">
-<div class="panel">
-<h2>➕ Add a Job</h2>
-<label for="title">Job title</label><input id="title" placeholder="Data Analyst">
-<label for="company">Company</label><input id="company" placeholder="Company name">
-<label for="url">Application URL</label><input id="url" type="url" placeholder="https://example.com/careers">
-<label for="jd">Job description</label><textarea id="jd" placeholder="Paste the job requirements"></textarea>
-<button type="button" id="add">Analyze & Add Job</button>
-<p id="message" class="muted" role="status"></p>
-</div>
-<div class="panel">
-<h2>🎯 Resume Match & Tailoring</h2>
-<div id="analysis" class="muted">Add a job to see the match analysis.</div>
-</div>
+
+<section class="box">
+  <h2>📄 Upload Your Resume</h2>
+
+  <label for="pdfUpload">Upload PDF CV</label>
+  <input
+    type="file"
+    id="pdfUpload"
+    accept=".pdf,application/pdf"
+  >
+
+  <p id="pdfStatus" role="status" aria-live="polite">
+    Select your PDF resume.
+  </p>
+
+  <label for="resume">Extracted Resume Text</label>
+  <textarea id="resume"
+    placeholder="Your PDF resume text will appear here automatically. You can also paste or edit text."></textarea>
+
+  <button type="button" id="saveResume">
+    Save Resume
+  </button>
+
+  <p class="note">
+    Resume text is saved in this browser only.
+    Avoid using a shared computer.
+  </p>
 </section>
-<section class="panel">
-<h2>💼 My Applications</h2>
-<div id="jobs"></div>
+
+</div>
+
+<div class="grid">
+
+<section class="box">
+  <h2>➕ Add a Job for Analysis</h2>
+
+  <label for="title">Job Title</label>
+  <input id="title" placeholder="Data Analyst">
+
+  <label for="company">Company</label>
+  <input id="company" placeholder="Company name">
+
+  <label for="joburl">Application Link (Optional)</label>
+  <input id="joburl" type="url"
+    placeholder="https://company.com/careers">
+
+  <label for="jd">Job Description</label>
+  <textarea id="jd"
+    placeholder="Paste the job description here"></textarea>
+
+  <button type="button" id="addJob">
+    Analyze & Save Job
+  </button>
+
+  <p id="notice" role="status" aria-live="polite"></p>
 </section>
+
+<section class="box">
+  <h2>🎯 Resume Match Assistant</h2>
+
+  <div id="analysis">
+    <p class="note">
+      Upload your PDF resume and add a job description
+      to see the matching keywords.
+    </p>
+  </div>
+</section>
+
+</div>
+
+<div class="grid">
+
+<section class="box">
+  <h2>📊 Application Dashboard</h2>
+  <div id="chart"></div>
+</section>
+
+<section class="box">
+  <h2>💼 My Applications</h2>
+  <div id="jobs"></div>
+</section>
+
+</div>
+
 </main>
+
 <script>
-(()=>{
-const root=document;
-const key="jobpilot-v1";
-let state={resume:"",jobs:[]};
-try{
-const saved=JSON.parse(localStorage.getItem(key)||"null");
-if(saved&&Array.isArray(saved.jobs))state={resume:String(saved.resume||""),jobs:saved.jobs};
-}catch(e){}
-const $=id=>root.getElementById(id);
-$("resume").value=state.resume;
-const statuses=["Saved","Manual Apply","Auto Applied","Applied","Shortlisted","Interview","Rejected"];
-function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch(e){$("message").textContent="Browser storage unavailable."}}
-function words(s){return new Set((s.toLowerCase().match(/[a-z][a-z0-9+#.-]{2,}/g)||[]).filter(w=>!["the","and","for","with","you","are","this","that","from","have","will","our","your","job","work","role","team"].includes(w)))}
-function analyze(j){
-const rw=words(state.resume),jw=[...words(j.jd)];
-const found=jw.filter(w=>rw.has(w));
-const missing=jw.filter(w=>!rw.has(w));
-return {score:jw.length?Math.round(found.length/jw.length*100):0,found,missing};
+(() => {
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const STORE = "jobpilot-pro-v2";
+const OLD = "jobpilot-v1";
+
+const statuses = [
+  "Manual Apply",
+  "Applied",
+  "Auto Applied",
+  "Shortlisted",
+  "Interview",
+  "Selected",
+  "Rejected"
+];
+
+let data = {
+  resume: "",
+  jobs: []
+};
+
+// Load saved data
+try {
+  const previous = JSON.parse(
+    localStorage.getItem(STORE) ||
+    localStorage.getItem(OLD) ||
+    "null"
+  );
+
+  if (previous && Array.isArray(previous.jobs)) {
+    data.resume = String(previous.resume || "");
+
+    data.jobs = previous.jobs.map(j => ({
+      id: String(j.id),
+      title: String(j.title || ""),
+      company: String(j.company || ""),
+      jd: String(j.jd || ""),
+      url: String(j.url || ""),
+      status: statuses.includes(j.status)
+        ? j.status
+        : "Manual Apply"
+    }));
+  }
+} catch (error) {
+  console.error("Storage error:", error);
 }
-function el(tag,text,cls){
-const node=document.createElement(tag);
-if(text!==undefined)node.textContent=text;
-if(cls)node.className=cls;
-return node;
+
+$("resume").value = data.resume;
+
+// Save data
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    $("notice").textContent =
+      "Unable to save. Check browser storage settings.";
+    return false;
+  }
 }
-function render(){
-const count=s=>state.jobs.filter(j=>j.status===s).length;
-const metrics=[["Tracked Jobs",state.jobs.length],["Auto Applied",count("Auto Applied")],["Manual Apply",count("Manual Apply")],["Shortlisted",count("Shortlisted")],["Interviews",count("Interview")],["Applied",count("Applied")]];
-$("stats").replaceChildren(...metrics.map(([label,n])=>{const d=el("div",undefined,"card");d.append(el("span",label),el("strong",String(n)));return d}));
-const chart=$("chart");chart.replaceChildren();
-for(const [label,n] of metrics.slice(1)){
-chart.append(el("div",label+": "+n,"muted"));
-const bar=el("div",undefined,"bar"),fill=el("div",undefined,"fill");
-fill.style.width=(state.jobs.length?n/state.jobs.length*100:0)+"%";
-bar.append(fill);chart.append(bar);
+
+// Create safe HTML elements
+function node(tag, text) {
+  const element = document.createElement(tag);
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
 }
-const list=$("jobs");list.replaceChildren();
-if(!state.jobs.length)list.append(el("p","No jobs yet. Add your first job above.","muted"));
-state.jobs.forEach(j=>{
-const d=el("div",undefined,"job"),a=analyze(j);
-d.append(el("h3",j.title+" · "+j.company),el("span","Resume keyword overlap: "+a.score+"%","tag"));
-const select=el("select");
-statuses.forEach(s=>{const o=el("option",s);o.value=s;select.append(o)});
-select.value=j.status;
-select.setAttribute("aria-label","Status for "+j.title);
-select.addEventListener("change",()=>{j.status=select.value;save();render()});
-d.append(select);
-const actions=el("div",undefined,"actions");
-const inspect=el("button","Analyze");
-inspect.addEventListener("click",()=>showAnalysis(j));
-actions.append(inspect);
-if(j.url&&/^https?:\/\//i.test(j.url)){
-const link=el("a","Open Application ↗","btn");
-link.href=j.url;link.target="_blank";link.rel="noopener noreferrer";actions.append(link);
+
+// Extract matching keywords
+function terms(text) {
+  const stop = new Set([
+    "the", "and", "for", "with", "that",
+    "this", "you", "your", "are", "have",
+    "will", "our", "job", "work", "role",
+    "team", "from", "using", "experience",
+    "years", "skills", "required",
+    "ability", "good", "strong"
+  ]);
+
+  return new Set(
+    (text.toLowerCase().match(/[a-z][a-z0-9+#]{2,}/g) || [])
+      .filter(word => !stop.has(word))
+  );
 }
-const remove=el("button","Delete");
-remove.addEventListener("click",()=>{state.jobs=state.jobs.filter(x=>x.id!==j.id);save();render()});
-actions.append(remove);d.append(actions);list.append(d);
+
+function match(job) {
+  const resumeTerms = terms(data.resume);
+  const jdTerms = [...terms(job.jd)];
+
+  const found = jdTerms.filter(word =>
+    resumeTerms.has(word)
+  );
+
+  const missing = jdTerms.filter(word =>
+    !resumeTerms.has(word)
+  );
+
+  const score = jdTerms.length
+    ? Math.round(found.length / jdTerms.length * 100)
+    : 0;
+
+  return { found, missing, score };
+}
+
+// Live job search
+function search(site) {
+  const keyword = $("keyword").value.trim();
+  const location = $("location").value.trim();
+
+  if (!keyword) {
+    $("notice").textContent =
+      "Please enter a job title first.";
+    return;
+  }
+
+  let url = "";
+
+  if (site === "linkedin") {
+    url = "https://www.linkedin.com/jobs/search/?" +
+      new URLSearchParams({
+        keywords: keyword,
+        location: location
+      });
+  }
+
+  if (site === "indeed") {
+    url = "https://in.indeed.com/jobs?" +
+      new URLSearchParams({
+        q: keyword,
+        l: location
+      });
+  }
+
+  if (site === "google") {
+    url = "https://www.google.com/search?" +
+      new URLSearchParams({
+        q: keyword + " jobs " + location
+      });
+  }
+
+  window.open(url, "_blank", "noopener,noreferrer");
+
+  $("notice").textContent =
+    "Job search opened in a new tab.";
+}
+
+$("linkedin").addEventListener("click", () => search("linkedin"));
+$("indeed").addEventListener("click", () => search("indeed"));
+$("google").addEventListener("click", () => search("google"));
+
+// Save resume manually
+$("saveResume").addEventListener("click", () => {
+  data.resume = $("resume").value;
+
+  if (save()) {
+    $("notice").textContent =
+      "Resume saved successfully.";
+  }
+
+  render();
 });
-}
-function showAnalysis(j){
-const a=analyze(j),box=$("analysis");box.replaceChildren();
-box.append(el("h3",j.title),el("p","Keyword overlap: "+a.score+"%. This is not an ATS score."));
-box.append(el("p","Resume terms found in JD: "+(a.found.slice(0,20).join(", ")||"None")));
-box.append(el("p","Terms to review: "+(a.missing.slice(0,25).join(", ")||"None")));
-box.append(el("p","Tailoring suggestion: Emphasize matching, truthful achievements and skills. Only add missing skills if you genuinely have them."));
-const copy=el("button","Copy Tailoring Checklist");
-copy.addEventListener("click",async()=>{
-const text="Role: "+j.title+"\nRelevant terms: "+a.found.join(", ")+"\nReview: "+a.missing.join(", ")+"\nRewrite your summary and bullets using only verified experience.";
-try{await navigator.clipboard.writeText(text);copy.textContent="Copied!";}catch(e){copy.textContent="Copy unavailable";}
+
+// PDF Upload and Automatic Text Extraction
+$("pdfUpload").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  const status = $("pdfStatus");
+
+  if (!file) return;
+
+  if (
+    file.type !== "application/pdf" &&
+    !file.name.toLowerCase().endsWith(".pdf")
+  ) {
+    status.textContent = "Please select a PDF file.";
+    return;
+  }
+
+  if (file.size > 10 * 1024 * 1024) {
+    status.textContent =
+      "Please select a PDF smaller than 10 MB.";
+    return;
+  }
+
+  status.textContent = "Reading your PDF resume...";
+
+  try {
+    if (typeof pdfjsLib === "undefined") {
+      throw new Error("PDF reader library unavailable.");
+    }
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const buffer = await file.arrayBuffer();
+
+    const pdf = await pdfjsLib.getDocument({
+      data: new Uint8Array(buffer)
+    }).promise;
+
+    let resumeText = "";
+
+    for (
+      let pageNumber = 1;
+      pageNumber <= pdf.numPages;
+      pageNumber++
+    ) {
+      const page = await pdf.getPage(pageNumber);
+      const content = await page.getTextContent();
+
+      const pageText = content.items
+        .map(item => item.str || "")
+        .join(" ");
+
+      resumeText += pageText + "\n\n";
+    }
+
+    if (!resumeText.trim()) {
+      status.textContent =
+        "No selectable text found. This may be a scanned PDF.";
+      return;
+    }
+
+    $("resume").value = resumeText.trim();
+    data.resume = resumeText.trim();
+
+    if (save()) {
+      render();
+
+      status.textContent =
+        "✅ PDF read successfully! Resume extracted and saved.";
+    } else {
+      status.textContent =
+        "PDF extracted, but saving failed. Copy the text before leaving.";
+    }
+
+  } catch (error) {
+    console.error("PDF reading error:", error);
+
+    status.textContent =
+      "❌ Could not read this PDF. Try a text-based, unprotected PDF.";
+  }
 });
-box.append(copy);
+
+// Show resume analysis
+function showMatch(job) {
+  const result = match(job);
+  const box = $("analysis");
+
+  box.replaceChildren();
+
+  box.append(
+    node("h3", job.title + " at " + job.company)
+  );
+
+  box.append(
+    node("p",
+      "Keyword overlap: " + result.score +
+      "% (not an ATS score)"
+    )
+  );
+
+  box.append(
+    node("p",
+      "Matching terms: " +
+      (result.found.slice(0, 25).join(", ") || "None")
+    )
+  );
+
+  box.append(
+    node("p",
+      "Requirements to review: " +
+      (result.missing.slice(0, 25).join(", ") || "None")
+    )
+  );
+
+  box.append(
+    node("h3", "Resume Tailoring Suggestions")
+  );
+
+  const list = node("ul");
+
+  [
+    "Highlight your genuine skills that match this job.",
+    "Move your most relevant achievements near the top.",
+    "Use measurable results only when supported by your experience.",
+    "Never claim skills or qualifications you do not have."
+  ].forEach(text => {
+    list.append(node("li", text));
+  });
+
+  box.append(list);
 }
-$("saveResume").addEventListener("click",()=>{state.resume=$("resume").value;save();render();$("message").textContent="Resume saved in this browser."});
-$("add").addEventListener("click",()=>{
-const title=$("title").value.trim(),company=$("company").value.trim(),jd=$("jd").value.trim(),url=$("url").value.trim();
-if(!title||!company||!jd){$("message").textContent="Enter title, company and job description.";return}
-if(url&&!/^https?:\/\/[^ ]+\.[^ ]+/i.test(url)){$("message").textContent="Enter a valid http(s) URL.";return}
-state.resume=$("resume").value;
-const j={id:Date.now()+"-"+Math.random(),title,company,jd,url,status:"Manual Apply"};
-state.jobs.unshift(j);save();render();showAnalysis(j);
-$("message").textContent="Job added successfully.";
-$("title").value="";$("company").value="";$("jd").value="";$("url").value="";
+
+// Add job
+$("addJob").addEventListener("click", () => {
+  const title = $("title").value.trim();
+  const company = $("company").value.trim();
+  const jd = $("jd").value.trim();
+  const url = $("joburl").value.trim();
+
+  if (!title || !company || !jd) {
+    $("notice").textContent =
+      "Please enter job title, company and job description.";
+    return;
+  }
+
+  if (url) {
+    try {
+      const parsed = new URL(url);
+
+      if (!["http:", "https:"].includes(parsed.protocol)) {
+        throw new Error("Invalid URL");
+      }
+    } catch (error) {
+      $("notice").textContent =
+        "Please enter a valid job application link.";
+      return;
+    }
+  }
+
+  data.resume = $("resume").value;
+
+  const job = {
+    id: String(Date.now()) + "-" + Math.random(),
+    title,
+    company,
+    jd,
+    url,
+    status: "Manual Apply"
+  };
+
+  data.jobs.unshift(job);
+
+  save();
+  render();
+  showMatch(job);
+
+  $("notice").textContent =
+    "✅ Job saved! Dashboard updated.";
+
+  $("title").value = "";
+  $("company").value = "";
+  $("jd").value = "";
+  $("joburl").value = "";
 });
+
+// Dashboard
+function render() {
+  const count = status =>
+    data.jobs.filter(job => job.status === status).length;
+
+  const metrics = [
+    ["Tracked Jobs", data.jobs.length],
+    ["Manual Apply", count("Manual Apply")],
+    ["Applied", count("Applied")],
+    ["Auto Applied", count("Auto Applied")],
+    ["Shortlisted", count("Shortlisted")],
+    ["Interview", count("Interview")],
+    ["Selected", count("Selected")]
+  ];
+
+  const stats = $("stats");
+  stats.replaceChildren();
+
+  metrics.forEach(([label, value]) => {
+    const box = node("div");
+    box.className = "stat";
+
+    box.append(
+      node("span", label),
+      node("b", String(value))
+    );
+
+    stats.append(box);
+  });
+
+  const chart = $("chart");
+  chart.replaceChildren();
+
+  metrics.slice(1).forEach(([label, value]) => {
+    chart.append(node("div", label + ": " + value));
+
+    const track = node("div");
+    track.className = "track";
+
+    const fill = node("div");
+    fill.className = "fill";
+
+    fill.style.width = (
+      data.jobs.length
+        ? value / data.jobs.length * 100
+        : 0
+    ) + "%";
+
+    track.append(fill);
+    chart.append(track);
+  });
+
+  const jobs = $("jobs");
+  jobs.replaceChildren();
+
+  if (!data.jobs.length) {
+    jobs.append(
+      node("p",
+        "No jobs saved yet. Search for a job and add its details."
+      )
+    );
+  }
+
+  data.jobs.forEach(job => {
+    const row = node("div");
+    row.className = "job";
+
+    row.append(
+      node("h3", job.title),
+      node("p", job.company)
+    );
+
+    const badge = node(
+      "span",
+      match(job).score + "% keyword overlap"
+    );
+
+    badge.className = "badge";
+    row.append(badge);
+
+    const select = node("select");
+
+    select.setAttribute(
+      "aria-label",
+      "Application status for " + job.title
+    );
+
+    statuses.forEach(status => {
+      const option = node("option", status);
+      option.value = status;
+      select.append(option);
+    });
+
+    select.value = job.status;
+
+    select.addEventListener("change", () => {
+      job.status = select.value;
+      save();
+      render();
+    });
+
+    row.append(select);
+
+    const analyze = node("button", "Analyze Resume");
+    analyze.type = "button";
+
+    analyze.addEventListener("click", () => {
+      showMatch(job);
+    });
+
+    row.append(analyze);
+
+    if (job.url) {
+      const link = node("a", "Open Job ↗");
+      link.className = "link";
+      link.href = job.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      row.append(link);
+    }
+
+    const remove = node("button", "Delete");
+    remove.type = "button";
+    remove.className = "secondary";
+
+    remove.addEventListener("click", () => {
+      data.jobs = data.jobs.filter(
+        item => item.id !== job.id
+      );
+
+      save();
+      render();
+    });
+
+    row.append(remove);
+    jobs.append(row);
+  });
+}
+
 render();
+
 })();
 </script>
+
 </body>
 </html>
